@@ -76,7 +76,7 @@ const LAYER_ROWS: { key: LayerKey; label: string; dot: string }[] = [
   { key: 'routes', label: '干线 · 粗细按单量', dot: 'route' },
   { key: 'hubs', label: '网点', dot: 'hub' },
   { key: 'alerts', label: '告警 · 未关闭', dot: 'alert' },
-  { key: 'cold', label: '冷链 · 超温标记', dot: 'cold' },
+  { key: 'cold', label: '冷链', dot: 'cold' },
 ]
 const legendTotal = computed(() => statusCounts.value[0] + statusCounts.value[1] + statusCounts.value[2])
 const drawerOpen = computed(() => store.hasData && (!!store.selectedHub || !!store.selectedPlate || store.selectedRouteIndex !== null))
@@ -496,7 +496,7 @@ function baseOption() {
         data: [] as [number, number, number][],
       },
       {
-        // 选中的干线：橙色加粗压在分级线路之上
+        // 选中的干线：青色加粗压在分级线路之上
         id: 'route-focus', type: 'lines', coordinateSystem: 'geo', zlevel: 5,
         polyline: true, silent: true, lineStyle: { color: ACCENT, width: 4, opacity: 1 },
         data: routeFocusData(),
@@ -588,7 +588,7 @@ function baseOption() {
         tooltip: { formatter: (p: { name: string }) => `事件发生位置 · ${p.name}<br/>（事件发生时的位置，不是实时车辆追踪）` }, data: eventPositionData(),
       },
       {
-        // 追踪车辆所在干线：橙色高亮，其余线路淡出
+        // 追踪车辆所在干线：青色高亮，其余线路淡出
         id: 'vehicle-route', type: 'lines', coordinateSystem: 'geo', zlevel: 5,
         polyline: true, silent: true, lineStyle: { color: ACCENT, width: 2.5, opacity: 0.9 },
         data: vehicleRouteData(),
@@ -856,8 +856,8 @@ watch(
       </template>
     </nav>
     <form class="search" role="search" :class="{ shifted: drawerOpen }" @submit.prevent="search">
-      <input v-model="query" type="search" name="plate" placeholder="车牌检索 粤A·10000" aria-label="按车牌检索车辆" autocomplete="off" spellcheck="false" />
-      <button type="submit" aria-label="检索">⌕</button>
+      <input v-model="query" type="search" name="plate" placeholder="车牌，如粤A·10000" aria-label="按车牌检索车辆" autocomplete="off" spellcheck="false" />
+      <button type="submit" aria-label="检索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg></button>
     </form>
     <p v-if="!store.hasData" class="map-loading">{{ store.dataStatus === 'error' ? '车辆数据暂不可用' : '正在加载车辆数据…' }}</p>
     <p v-if="mapError" class="map-error" role="alert">{{ mapError }}</p>
@@ -866,7 +866,7 @@ watch(
       <figcaption>南海诸岛</figcaption>
     </figure>
     <div v-if="store.hasData" class="map-legend" role="group" aria-label="图层开关">
-      <p class="legend-title">{{ playbackLabel }}{{ store.view === 'china' ? '共' : `${store.viewName}内` }} {{ fmtInt(legendTotal) }} 台 · 点击切换图层</p>
+      <p class="legend-title">{{ playbackLabel }}{{ store.view === 'china' ? '共' : `${store.viewName}内` }} {{ fmtInt(legendTotal) }} 台</p>
       <ul>
         <li v-for="row in LAYER_ROWS" :key="row.key">
           <button type="button" class="layer" :class="{ off: !store.layers[row.key] }" :aria-pressed="store.layers[row.key]"
@@ -892,15 +892,14 @@ watch(
   position: relative;
   flex: 1;
   min-height: 0;
-  background: var(--color-panel);
-  border: 1px solid var(--color-track);
-  border-radius: var(--radius-panel);
+  background: var(--color-canvas);
+  border-inline: 1px solid var(--color-border);
   overflow: hidden;
 }
 .map-chart {
   position: absolute;
   inset: 0;
-  transition: opacity 150ms ease-out;
+  transition: opacity 150ms var(--ease-out);
   touch-action: none;
 }
 .map-chart.switching { opacity: 0.25; }
@@ -915,7 +914,7 @@ watch(
   white-space: nowrap;
   z-index: 3;
 }
-.crumb b { font-size: 18px; font-weight: 700; color: var(--color-heading); }
+.crumb b { font-size: 18px; font-weight: 500; color: var(--color-heading); }
 .crumb .sep { color: var(--color-tertiary); }
 .crumb .hint { font-size: 13px; color: var(--color-tertiary); overflow: hidden; text-overflow: ellipsis; }
 .crumb-select { max-width: min(220px, 36vw); }
@@ -962,6 +961,8 @@ watch(
 .search input::-webkit-search-cancel-button { filter: invert(0.7); }
 .search button { min-height: 30px; min-width: 32px; padding: 0; background: transparent; border: 0; border-left: 1px solid var(--color-track); color: var(--color-secondary); font-size: 16px; cursor: pointer; }
 .search button:hover { color: var(--color-heading); background: var(--color-hover); }
+.search button { display: grid; place-items: center; }
+.search button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 .map-loading { position: absolute; top: 52px; left: var(--space-4); padding: var(--space-2); color: var(--color-secondary); background: var(--color-panel); }
 .map-error { position: absolute; top: 52px; left: var(--space-4); color: var(--color-dangerText); font-size: var(--font-body); }
 .scs-inset {

@@ -11,7 +11,7 @@ import WaybillEfficiencyChart from './WaybillEfficiencyChart.vue'
 
 // 右下页签面板：省际 OD 流向 / 司机安全 / 冷链监控；轮播开启且无人操作时每 10 秒轮换页签
 const TABS = [
-  { key: 'od', label: 'OD 流向', title: '省际 OD 流向' },
+  { key: 'od', label: '省际流向', title: '省际运单流向' },
   { key: 'safety', label: '司机安全', title: '司机安全' },
   { key: 'cold', label: '冷链监控', title: '冷链监控' },
   { key: 'efficiency', label: '运输效率', title: '运输效率' },
@@ -44,6 +44,15 @@ const extra = computed(() => {
   const c = store.cold
   return c ? `占车队 ${store.vehicleCount ? Math.round(c.count / store.vehicleCount * 100) : 0}% · 越界 1℃ 持续 30 秒告警 · 点击看曲线` : '温度 10 秒一采'
 })
+const summary = computed(() => {
+  if (active.value === 'od') {
+    const s = store.shipments
+    return s ? `发出省 → 到达省 · 前 ${Math.min(s.od.length, odLimit.value)} 对` : '发出省 → 到达省'
+  }
+  if (active.value === 'safety') return `今日 ${store.safety?.flagged ?? '—'} 人扣分 · 100 分起扣`
+  if (active.value === 'efficiency') return '演示运单 · 承诺与实际用时'
+  return store.cold ? `冷链 ${fmtCompact(store.cold.count)} 台 · 超温 ${store.cold.overCount} 台` : '温度每 10 秒更新'
+})
 let timer: number | undefined
 onMounted(() => {
   compactMedia = window.matchMedia('(max-width: 1440px), (max-height: 820px)')
@@ -71,20 +80,10 @@ watch(() => store.selectedPlate, (plate) => {
 </script>
 
 <template>
-  <Panel :title="title" :extra="extra" :tabs="TABS" :active="active" @update:active="active = $event as TabKey">
+  <Panel :title="title" :extra="summary" :extra-title="extra" :tabs="TABS" :active="active" @update:active="active = $event as TabKey">
     <OdSankey v-if="active === 'od'" :limit="odLimit" />
     <SafetyRank v-else-if="active === 'safety'" />
     <ColdChain v-else-if="active === 'cold'" />
     <WaybillEfficiencyChart v-else />
   </Panel>
 </template>
-
-<style scoped>
-/* 窄列里四个页签放不下时换行，不把「运输效率」挤出标题栏 */
-:deep(.tabs) { flex-wrap: wrap; min-width: 0; max-width: 100%; }
-@media (max-width: 1440px) {
-  :deep(.panel-head) { flex-wrap: wrap; }
-  :deep(.tabs) { flex: 0 0 100%; margin-left: 0; }
-  :deep(.extra) { margin-left: 0; }
-}
-</style>

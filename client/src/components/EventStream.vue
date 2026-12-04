@@ -96,20 +96,20 @@ onBeforeUnmount(() => { observer?.disconnect(); resetFresh() })
 </script>
 
 <template>
-  <Panel title="异常告警" :extra="stats || '全国 · 最新优先 · 点击定位'">
+  <Panel title="异常告警" :extra="store.alertStats ? `处理中 ${store.alertStats.handling} · 今日关闭 ${store.alertStats.closedToday}` : '全国 · 最新优先'" :extra-title="stats">
     <div class="toolbar">
       <div class="filters" role="group" aria-label="告警筛选">
         <button type="button" :class="{ on: store.alertFilter === 'pending' }" :aria-pressed="store.alertFilter === 'pending'" @click="store.alertFilter = 'pending'">待处理 {{ pendingCount }}</button>
         <button type="button" :class="{ on: store.alertFilter === 'all' }" :aria-pressed="store.alertFilter === 'all'" @click="store.alertFilter = 'all'">全部 {{ store.events.length }}</button>
       </div>
-      <span class="hint">点击定位 · 定位后可处置</span>
+      <span class="hint">选择告警处置</span>
     </div>
     <div ref="stream" class="stream">
       <p v-if="store.hasData && filtered.length === 0" class="empty">
-        {{ store.alertFilter === 'pending' ? '暂无待处理告警。' : '本次连接暂无新事件。' }}
+        {{ store.alertFilter === 'pending' ? '暂无待处理告警' : '本次连接暂无新事件' }}
         <button v-if="store.alertFilter === 'pending'" type="button" class="reset" @click="store.alertFilter = 'all'">查看全部告警</button>
       </p>
-      <!-- 显式时长：离场立即移除，否则高亮行的闪烁动画会被当作离场动画，被删掉的行残留数秒 -->
+      <!-- 离场立即移除，避免已结束的告警残留 -->
       <TransitionGroup name="evt" tag="ul" class="list" :duration="{ enter: 150, leave: 0 }">
         <li v-for="e in visibleEvents" :key="e.id" class="item" role="button" tabindex="0"
           :class="[`st-${e.status ?? 'open'}`, { active: store.activeEvent?.id === e.id, fresh: fresh.has(e.id), closed: e.status === 'closed' }]"
@@ -158,7 +158,7 @@ onBeforeUnmount(() => { observer?.disconnect(); resetFresh() })
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
-.filters button.on { background: var(--color-selected); border-color: var(--color-accent); color: var(--color-heading); }
+.filters button.on { background: var(--color-selected); border-color: var(--color-border); color: var(--color-accentText); }
 .toolbar .hint { font-size: 12px; color: var(--color-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stream {
   flex: 1;
@@ -197,12 +197,12 @@ onBeforeUnmount(() => { observer?.disconnect(); resetFresh() })
 .item:hover { background: var(--color-hover); }
 .item.active { background: var(--color-selected); }
 .item.closed { opacity: 0.6; }
-/* 新到严重告警：红底闪 3 次后保持淡红底，8 秒后恢复；减少动态效果时只保留静态淡红底 */
-.item.fresh { background: rgba(240, 82, 77, 0.12); animation: severe-flash 1.2s ease-in-out 3; }
-@keyframes severe-flash { 0%, 100% { background: rgba(240, 82, 77, 0.06); } 50% { background: rgba(240, 82, 77, 0.3); } }
+/* 新到严重告警静态高亮 8 秒，保留状态提醒而不反复闪烁 */
+.item.fresh { background: rgba(240, 82, 77, 0.08); }
+.item.active { box-shadow: inset 2px 0 var(--color-accent); }
 /* 级别用标题前的小圆点表达，避免整列彩条抢视线 */
 .sev { position: absolute; left: 6px; top: 15px; width: 6px; height: 6px; border-radius: 50%; }
-.lv0 { background: var(--color-border); }
+.lv0 { background: var(--color-tertiary); }
 .lv1 { background: var(--color-warning); }
 .lv2 { background: var(--color-danger); }
 .line1 {
@@ -235,7 +235,7 @@ onBeforeUnmount(() => { observer?.disconnect(); resetFresh() })
   text-overflow: ellipsis;
 }
 /* 状态标签：新建灰、已确认蓝、处理中琥珀（需要关注）、已关闭暗 */
-.status { flex: none; padding: 0 6px; border-radius: 999px; font-size: 12px; line-height: 18px; background: var(--color-elevated); color: var(--color-secondary); }
+.status { flex: none; padding: 0 4px; border-radius: 4px; font-size: 12px; line-height: 20px; background: var(--color-elevated); color: var(--color-secondary); }
 .status.st-acked { background: var(--color-infoBg); color: var(--color-heading); }
 .status.st-handling { background: rgba(246, 180, 64, 0.18); color: var(--color-warning); }
 .status.st-closed { color: var(--color-tertiary); }
@@ -274,7 +274,7 @@ time {
 .actions button.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-onAccent); font-weight: 500; }
 .actions button:disabled { opacity: 0.5; cursor: default; }
 .actions .by { font-size: 12px; color: var(--color-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.evt-enter-active { transition: opacity 150ms ease-out, transform 150ms ease-out; }
+.evt-enter-active { transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out); }
 .evt-enter-from { opacity: 0; transform: translateY(-8px); }
 /* 紧凑布局隐藏描述行，完整内容由整行悬停提示与 aria-label 提供 */
 @media (max-height: 980px) {

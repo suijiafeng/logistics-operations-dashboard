@@ -59,10 +59,8 @@ const date = computed(() => now.value.toLocaleDateString('zh-CN', { month: 'long
   align-items: center;
   gap: var(--space-4);
   height: 56px;
-  padding: 0 var(--space-6);
-  background: var(--color-header);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--color-border);
 }
 .side { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .side.right { justify-content: flex-end; gap: var(--space-6); }
@@ -70,10 +68,7 @@ const date = computed(() => now.value.toLocaleDateString('zh-CN', { month: 'long
   flex: none;
   font-size: var(--font-small);
   color: var(--color-secondary);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  padding: 0 var(--space-2);
-  line-height: 22px;
+  line-height: 24px;
 }
 .entry {
   flex: none;
@@ -102,16 +97,13 @@ h1 {
   gap: var(--space-2);
   min-width: 0;
   max-width: 280px;
-  padding: 3px var(--space-3) 3px 10px;
-  border-radius: 999px;
-  background: var(--color-elevated);
   font-size: var(--font-small);
   color: var(--color-secondary);
   font-variant-numeric: tabular-nums;
 }
 .status-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.status .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--color-secondary); }
-.status.ok .dot { background: var(--color-accent); }
+.status .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--color-secondary); }
+.status.ok .dot { background: var(--color-success); }
 .status.wait .dot { background: var(--color-warning); }
 .status.off { color: var(--color-dangerText); }
 .status.off .dot { background: var(--color-danger); }
@@ -119,14 +111,14 @@ h1 {
 .clock {
   flex: none;
   font-family: var(--font-number);
-  font-size: 22px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 500;
   color: var(--color-heading);
   font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 1599px) {
-  .topbar { padding-inline: var(--space-4); }
+  .topbar { padding-inline: var(--space-2); }
   .side.right { gap: var(--space-4); }
   h1 { font-size: var(--font-compactPage); }
 }

@@ -31,7 +31,7 @@ const extra = computed(() => s.value
 </script>
 
 <template>
-  <Panel title="运单链路" :extra="extra">
+  <Panel title="运单链路" extra="今日累计" :extra-title="extra">
     <ol v-if="stages.length" class="funnel" aria-label="运单五段漏斗">
       <li v-for="(st, i) in stages" :key="st.name" class="stage" :class="{ last: st.last }">
         <span class="conv" :title="i > 0 ? `由${stages[i - 1]!.name}到${st.name}的转化率` : '首段'">{{ i > 0 ? `${st.conv}%` : ' ' }}</span>
@@ -66,7 +66,7 @@ const extra = computed(() => s.value
   container-type: inline-size;
   display: grid;
   gap: 2px;
-  padding: 4px 8px 4px 0;
+  padding: 4px;
   border-right: 1px solid var(--color-border);
   min-width: 0;
 }
@@ -95,11 +95,11 @@ const extra = computed(() => s.value
 small { font-size: 12px; color: var(--color-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .empty { color: var(--color-secondary); font-size: var(--font-small); }
 @media (max-width: 1599px), (max-height: 980px) {
-  .tile { padding: 5px 6px 4px; }
+  .tile { padding: 4px; }
   .value { font-size: 16px; font-size: clamp(13px, 20cqw, 16px); }
 }
 @media (max-height: 820px) {
-  .tile { padding: 2px 6px; gap: 1px; }
+  .tile { padding: 2px 4px; gap: 2px; }
   .name { font-size: 12px; }
   small { display: none; }
 }

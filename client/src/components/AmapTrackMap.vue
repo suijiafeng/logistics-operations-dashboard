@@ -248,7 +248,7 @@ onMounted(() => {
     amap = namespace
     const first = props.points[0]
     // 底色、道路和 POI 标注。楼块和室内图继续关。行政区名和区界另由 DistrictLayer / 行政区查询补上。
-    // 已行驶段是橙色，未行驶段是浅蓝，在官方 darkblue 上对比更清楚。不用 3D、路况或卫星图层。
+    // 已行驶段用青色，未行驶段用浅蓝。不用 3D、路况或卫星图层。
     map = new namespace.Map(host.value, {
       viewMode: '2D',
       zoom: 11,

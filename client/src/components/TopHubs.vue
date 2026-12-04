@@ -12,7 +12,7 @@ const max = computed(() => Math.max(1, ...store.topHubs.map(total)))
 </script>
 
 <template>
-  <Panel title="网点吞吐 TOP5" extra="到车 + 发车 · 点击查看">
+  <Panel title="网点吞吐前 5" extra="到车 + 发车" extra-title="到车与发车数量之和，点选可查看网点">
     <ul class="list">
       <li v-for="(h, i) in store.topHubs" :key="h.id">
         <RankRow :rank="i + 1" :name="h.name" :value="total(h)" :max="max"

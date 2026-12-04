@@ -196,7 +196,7 @@ button:focus-visible, [role='button']:focus-visible, .interactive-row:focus-visi
   min-height: 0;
   min-width: 0;
 }
-.left { grid-template-rows: auto auto minmax(160px, 1fr) 236px; }
+.left { grid-template-rows: max-content max-content minmax(160px, 1fr) 208px; }
 .right { grid-template-rows: minmax(0, 1fr) 236px; }
 .bottom {
   min-height: 0;
@@ -207,7 +207,7 @@ button:focus-visible, [role='button']:focus-visible, .interactive-row:focus-visi
 @media (max-width: 1599px), (max-height: 980px) {
   .screen { grid-template-rows: auto minmax(520px, 1fr) 168px; }
   .middle { grid-template-columns: 340px minmax(0, 1fr) 340px; }
-  .left { grid-template-rows: auto auto minmax(130px, 1fr) 172px; }
+  .left { grid-template-rows: max-content max-content minmax(112px, 1fr) 164px; }
   .right { grid-template-rows: minmax(0, 1fr) 200px; }
   .bottom { grid-template-columns: minmax(0, 1fr) 520px; }
 }
@@ -217,7 +217,7 @@ button:focus-visible, [role='button']:focus-visible, .interactive-row:focus-visi
   .middle, .col, .bottom { gap: var(--space-2); }
   /* 中间三列不以内容撑高（告警条数随高度变化，避免互相放大），行高只取最小值与剩余空间 */
   .middle > * { contain: size; }
-  .left { grid-template-rows: auto auto minmax(90px, 1fr) 140px; }
+  .left { grid-template-rows: max-content max-content minmax(90px, 1fr) 152px; }
   .right { grid-template-rows: minmax(0, 1fr) 160px; }
 }
 /* 放大模式下逻辑高度为 1080，逻辑宽 ≥ 2400 等价于宽高比 ≥ 20/9（媒体查询只看物理 CSS 尺寸）。
@@ -232,6 +232,7 @@ button:focus-visible, [role='button']:focus-visible, .interactive-row:focus-visi
   .middle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .middle > :deep(.map-wrap) { grid-column: 1 / -1; grid-row: 1; min-height: 520px; }
   .col { min-height: 600px; }
+  .left { grid-template-rows: max-content max-content minmax(144px, 1fr) 176px; }
 }
 @media (max-aspect-ratio: 3/2) and (min-width: 1280px) {
   .screen { height: auto; min-height: 100vh; grid-template-rows: auto auto 176px; }

@@ -24,7 +24,7 @@ const max = computed(() => Math.max(1, ...rows.value.map((r) => r.value)))
 </script>
 
 <template>
-  <Panel title="干线运量排行 TOP8" extra="全国 · 今日累计单量 · 点击在地图高亮">
+  <Panel title="干线运量前 8" extra="全国 · 今日运单" extra-title="全国干线今日累计单量，点选可在地图定位">
     <TransitionGroup name="rank" tag="div" class="grid">
       <RankRow v-for="(r, i) in rows" :key="r.id ?? r.name" :rank="i + 1" :name="r.name" :value="r.value" :max="max"
         class="interactive-row" :class="{ selected: routeIndexOf(r.id) === store.selectedRouteIndex }"
@@ -47,7 +47,7 @@ const max = computed(() => Math.max(1, ...rows.value.map((r) => r.value)))
   --rank-name-width: 9em;
 }
 .grid :deep(.rank-row) { cursor: pointer; }
-.rank-move { transition: transform 150ms ease-out; }
+.rank-move { transition: transform 150ms var(--ease-out); }
 @media (max-width: 767px) {
   .grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(8, minmax(28px, 1fr)); grid-auto-flow: row; column-gap: 0; }
 }

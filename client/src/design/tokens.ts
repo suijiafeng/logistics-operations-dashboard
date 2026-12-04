@@ -1,27 +1,27 @@
 /** DOM 与 Canvas 共用的设计变量；在应用挂载前安装对应 CSS 自定义属性。 */
-// 配色与 8024184 之前一致：常态信息用同一蓝色色阶，橙色只表示当前焦点。
-// 红色只表示需要处理，琥珀只表示需要关注。
+// 工业蓝整屏：标题横条组织信息，地图与关键数据承担视觉重点。
+// 青色表示选中或追踪，琥珀表示关注，红色表示需要处理。
 export const COLORS = {
-  canvas: '#040a15', panel: '#08132a', header: '#08132a', elevated: '#0e1d38',
-  track: '#132845', border: '#1e3b63', hover: '#10213f', selected: '#12274a',
-  text: '#e8f1fc', heading: '#e8f1fc', secondary: '#9cb6d6', tertiary: '#6886aa',
-  accent: '#ff8a3d', accentText: '#ffb066', accentValue: '#ffd9ae', onAccent: '#131313',
-  success: '#34c77b', warning: '#e8b13c', danger: '#f0524d', dangerText: '#ff9d97',
+  canvas: '#142839', panel: '#172e40', header: '#1b3c53', elevated: '#203d52',
+  track: '#243e52', border: '#2c4b60', hover: '#24485f', selected: '#215269',
+  text: '#e2edf5', heading: '#f1f7fb', secondary: '#b8ccda', tertiary: '#93adbf',
+  accent: '#4ac7df', accentText: '#79deed', accentValue: '#a9eafa', onAccent: '#102938',
+  success: '#56c994', warning: '#edb94f', danger: '#ed6c64', dangerText: '#ffa59a',
   // 数据色阶（同一色相，按明度区分层级）
-  barWeak: '#163459', bar: '#1f4c80', barStrong: '#2c6cb4', barLight: '#5ba6ee',
-  vehicle: '#4aa8f0', dwell: '#1f4c80', muted: '#1f4c80', route: '#1d4675',
-  cold: '#3fd1c8',
-  infoBg: '#0e1d38', warningBg: '#4a3a17', dangerBg: '#57201d',
-  mapArea: '#0b1a33', mapBorder: '#1c3a62', mapProvince: '#12305a', mapHover: '#1a3f72',
-  overlay: 'rgba(10, 24, 48, 0.94)', hud: 'rgba(6, 14, 30, 0.92)',
-  legend: 'rgba(10, 24, 48, 0.94)', accentArea: 'rgba(255, 138, 61, 0.14)',
-  gridLine: '#132845',
+  barWeak: '#274d68', bar: '#327aa6', barStrong: '#3d98ca', barLight: '#70c3ea',
+  vehicle: '#53b7e7', dwell: '#477a99', muted: '#42637c', route: '#2c668a',
+  cold: '#65d2b8',
+  infoBg: '#203d52', warningBg: '#4a4029', dangerBg: '#513333',
+  mapArea: '#193449', mapBorder: '#37617e', mapProvince: '#23506b', mapHover: '#2a5974',
+  overlay: 'rgba(23, 46, 64, 0.97)', hud: 'rgba(20, 40, 57, 0.94)',
+  legend: 'rgba(23, 46, 64, 0.94)', accentArea: 'rgba(74, 199, 223, 0.12)',
+  gridLine: '#294659',
 } as const
 
 export const FONT = {
   family: '"Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
   number: '"Inter", "DIN Alternate", "Roboto", "Helvetica Neue", "Noto Sans SC", sans-serif',
-  small: 12, body: 14, title: 16, compactPage: 20, page: 22, kpi: 28,
+  small: 12, body: 14, title: 16, compactPage: 24, page: 28, kpi: 36,
 } as const
 
 export const SPACE = { '1': 4, '2': 8, '3': 12, '4': 16, '6': 24, '8': 32 } as const
@@ -36,10 +36,11 @@ export function installDesignTokens() {
   for (const [key, value] of Object.entries(FONT)) {
     root.setProperty(`--font-${key}`, typeof value === 'number' ? `${value}px` : value)
   }
-  root.setProperty('--radius-panel', '8px')
-  root.setProperty('--radius-control', '6px')
-  root.setProperty('--radius-tile', '6px')
+  root.setProperty('--radius-panel', '4px')
+  root.setProperty('--radius-control', '4px')
+  root.setProperty('--radius-tile', '4px')
   root.setProperty('--control-size', `${CONTROL_SIZE}px`)
   root.setProperty('--event-row-height', `${EVENT_ROW_HEIGHT}px`)
-  root.setProperty('--shadow-panel', '0 1px 2px rgba(0, 0, 0, 0.45)')
+  root.setProperty('--ease-out', 'cubic-bezier(0.22, 1, 0.36, 1)')
+  root.setProperty('--shadow-panel', '0 4px 16px rgba(0, 0, 0, 0.2)')
 }

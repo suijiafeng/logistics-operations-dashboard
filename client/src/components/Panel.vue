@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDashboardStore } from '../stores/dashboard'
-const props = defineProps<{ title: string; extra?: string; tabs?: { key: string; label: string }[]; active?: string; standalone?: boolean }>()
+const props = defineProps<{ title: string; extra?: string; extraTitle?: string; tabs?: { key: string; label: string }[]; active?: string; standalone?: boolean }>()
 const emit = defineEmits<{ (e: 'update:active', key: string): void }>()
 const store = useDashboardStore()
 // 配送轨迹用的是仓库里的演示样本，不该被引擎快照的加载态挡住
@@ -9,13 +9,13 @@ const gated = computed(() => !props.standalone && !store.hasData)
 </script>
 
 <template>
-  <section class="panel">
-    <header class="panel-head">
-      <h3>{{ title }}</h3>
-      <div v-if="tabs?.length" class="tabs" role="tablist">
+  <section class="panel" :aria-label="title">
+    <header class="panel-head" :class="{ 'with-tabs': tabs?.length }">
+      <h3 v-if="!tabs?.length">{{ title }}</h3>
+      <div v-if="tabs?.length" class="tabs" role="tablist" :aria-label="title">
         <button v-for="t in tabs" :key="t.key" type="button" role="tab" :aria-selected="t.key === active" :class="{ on: t.key === active }" @click="emit('update:active', t.key)">{{ t.label }}</button>
       </div>
-      <span v-if="extra" class="extra" :title="extra">{{ extra }}</span>
+      <span v-if="extra" class="extra" :title="extraTitle || extra" :aria-label="extraTitle || extra">{{ extra }}</span>
     </header>
     <div class="panel-body" :class="{ pending: gated }" :aria-busy="!standalone && store.dataStatus === 'loading'">
       <div class="panel-content" :inert="gated"><slot /></div>
@@ -26,20 +26,21 @@ const gated = computed(() => !props.standalone && !store.hasData)
 
 <style scoped>
 .panel {
-  background: var(--color-panel);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
+  background: transparent;
   display: flex;
   flex-direction: column;
   min-height: 0;
   min-width: 0;
 }
-/* 标题栏单行、高度固定：说明文字过长时省略，不换行挤压内容区 */
+/* 横向标题条划分区域，内容融入整屏；说明过长时省略。 */
 .panel-head {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4) 0;
+  padding: var(--space-2) var(--space-3);
+  min-height: 40px;
+  border-left: 3px solid var(--color-barStrong);
+  background: var(--color-header);
   min-width: 0;
 }
 .panel-head h3 {
@@ -49,10 +50,11 @@ const gated = computed(() => !props.standalone && !store.hasData)
   color: var(--color-text);
   white-space: nowrap;
 }
-.tabs { display: flex; gap: 2px; margin-left: var(--space-2); flex: none; }
-.tabs button { min-height: 24px; min-width: 0; padding: 0 8px; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--color-tertiary); font-size: 12px; cursor: pointer; white-space: nowrap; }
+.with-tabs { flex-wrap: wrap; gap: 4px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0; width: 100%; min-width: 0; }
+.tabs button { min-height: 32px; min-width: 0; padding: 0 8px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--color-secondary); font-size: 12px; cursor: pointer; white-space: nowrap; }
 .tabs button:hover { color: var(--color-heading); background: var(--color-hover); }
-.tabs button.on { background: var(--color-selected); border-color: var(--color-accent); color: var(--color-heading); }
+.tabs button.on { border-bottom-color: var(--color-accent); color: var(--color-accentText); }
 .panel-head .extra {
   margin-left: auto;
   min-width: 0;
@@ -62,6 +64,7 @@ const gated = computed(() => !props.standalone && !store.hasData)
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.with-tabs .extra { margin-left: 0; }
 .panel-body {
   flex: 1;
   min-height: 0;
@@ -73,10 +76,13 @@ const gated = computed(() => !props.standalone && !store.hasData)
 .panel-content { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
 .pending .panel-content { visibility: hidden; }
 .placeholder { position: absolute; inset: var(--space-4); color: var(--color-secondary); font-size: var(--font-body); }
-/* 矮屏（如 1366×768）：面板头部与内边距各收 8px，左列四个面板合计省出约 60px 给图表 */
-@media (max-height: 820px) and (min-width: 1280px) {
-  .panel-head { padding: 8px var(--space-3) 0; }
+/* 紧凑三列布局缩减留白，给数据和图表留足高度；窄屏堆叠时保留正常间距。 */
+@media (max-width: 1599px) and (min-width: 1280px), (max-height: 980px) and (min-width: 1280px) {
+  .panel-head { min-height: 32px; padding: 4px var(--space-2); }
   .panel-head h3 { font-size: var(--font-body); }
   .panel-body { padding: 8px var(--space-3) 8px; }
+}
+@media (max-height: 820px) and (min-width: 1280px) {
+  .panel-body { padding-block: 4px; }
 }
 </style>

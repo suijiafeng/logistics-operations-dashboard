@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { fmtInt } from '../services/format'
 
 const props = defineProps<{ rank: number; name: string; value: number; max: number }>()
-const pct = computed(() => `${Math.max(0, Math.min(100, (props.value / Math.max(1, props.max)) * 100))}%`)
+const ratio = computed(() => Math.max(0, Math.min(1, props.value / Math.max(1, props.max))))
 </script>
 
 <template>
@@ -11,7 +11,7 @@ const pct = computed(() => `${Math.max(0, Math.min(100, (props.value / Math.max(
   <div class="rank-row">
     <span class="rank">{{ rank }}</span>
     <span class="name" :title="name">{{ name }}</span>
-    <span class="bar"><span class="fill" :style="{ width: pct }" /></span>
+    <span class="bar"><span class="fill" :style="{ transform: `scaleX(${ratio})` }" /></span>
     <span class="val">{{ fmtInt(value) }}</span>
   </div>
 </template>
@@ -21,7 +21,7 @@ const pct = computed(() => `${Math.max(0, Math.min(100, (props.value / Math.max(
   display: grid;
   grid-template-columns: 20px minmax(2.5em, var(--rank-name-width, 6em)) minmax(24px, 1fr) auto;
   align-items: center;
-  column-gap: 10px;
+  column-gap: var(--space-2);
   min-width: 0;
   min-height: var(--rank-row-height, 28px);
   padding: 0 var(--space-1);
@@ -43,7 +43,7 @@ const pct = computed(() => `${Math.max(0, Math.min(100, (props.value / Math.max(
   text-overflow: ellipsis;
 }
 .bar {
-  height: 6px;
+  height: 4px;
   background: var(--color-track);
   border-radius: 3px;
   overflow: hidden;
@@ -51,10 +51,13 @@ const pct = computed(() => `${Math.max(0, Math.min(100, (props.value / Math.max(
 .fill {
   display: block;
   height: 100%;
-  background: var(--color-barStrong);
+  background: var(--color-bar);
   border-radius: 3px;
-  transition: width 150ms ease-out;
+  transform-origin: left center;
+  transition: transform 150ms var(--ease-out);
 }
+.rank-row:hover .fill { background: var(--color-barLight); }
+.rank-row.selected .fill { background: var(--color-accent); }
 .val {
   min-width: 4ch;
   text-align: right;
