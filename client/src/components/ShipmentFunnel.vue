@@ -34,13 +34,11 @@ const extra = computed(() => s.value
   <Panel title="运单链路" extra="今日累计" :extra-title="extra">
     <ol v-if="stages.length" class="funnel" aria-label="运单五段漏斗">
       <li v-for="(st, i) in stages" :key="st.name" class="stage" :class="{ last: st.last }">
-        <span class="conv" :title="i > 0 ? `由${stages[i - 1]!.name}到${st.name}的转化率` : '首段'">{{ i > 0 ? `${st.conv}%` : ' ' }}</span>
+        <span class="conv" :title="i > 0 ? `由${stages[i - 1]!.name}到${st.name}的转化率` : '首段'"><template v-if="i > 0"><span aria-hidden="true">→ </span>{{ st.conv }}%</template><template v-else>转化率</template></span>
         <div class="tile" :title="`${st.name}：今日累计 ${fmtInt(st.total)} 单，占揽收 ${st.pct}%${st.last ? '' : `，当前在制 ${fmtInt(st.inStage)} 单`}`">
           <span class="name">{{ st.name }}</span>
-          <b class="value">{{ fmtInt(st.total) }}</b>
-          <b class="value value-compact">{{ fmtCompact(st.total, 10_000) }}</b>
-          <span class="bar"><i :style="{ width: `${st.pct}%` }" /></span>
-          <small>{{ st.last ? `占揽收 ${st.pct}%` : `在制 ${fmtCompact(st.inStage)}` }}</small>
+          <b class="value">{{ fmtCompact(st.total, 10_000) }}</b>
+          <small><span>{{ st.last ? '占揽收' : '在制' }}</span><span>{{ st.last ? `${st.pct}%` : fmtInt(st.inStage) }}</span></small>
         </div>
       </li>
     </ol>
@@ -54,7 +52,7 @@ const extra = computed(() => s.value
 .conv {
   display: block;
   min-height: 16px;
-  margin-bottom: 2px;
+  margin-bottom: 0;
   font-family: var(--font-number);
   font-size: 12px;
   line-height: 16px;
@@ -66,7 +64,7 @@ const extra = computed(() => s.value
   container-type: inline-size;
   display: grid;
   gap: 2px;
-  padding: 4px;
+  padding: 0 4px;
   border-right: 1px solid var(--color-border);
   min-width: 0;
 }
@@ -84,22 +82,14 @@ const extra = computed(() => s.value
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.value-compact { display: none; }
-@container (max-width: 72px) {
-  .value:not(.value-compact) { display: none; }
-  .value-compact { display: block; }
-}
-.bar { height: 3px; background: var(--color-track); border-radius: 2px; overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--color-barStrong); }
-.last .bar i { background: var(--color-barLight); }
-small { font-size: 12px; color: var(--color-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+small { display: grid; margin-top: 4px; font-size: 12px; line-height: 14px; color: var(--color-tertiary); }
+small span:last-child { font-family: var(--font-number); font-variant-numeric: tabular-nums; color: var(--color-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .empty { color: var(--color-secondary); font-size: var(--font-small); }
 @media (max-width: 1599px), (max-height: 980px) {
-  .tile { padding: 4px; }
-  .value { font-size: 16px; font-size: clamp(13px, 20cqw, 16px); }
+  .value { font-size: 16px; }
 }
 @media (max-height: 820px) {
-  .tile { padding: 2px 4px; gap: 2px; }
+  .tile { gap: 2px; }
   .name { font-size: 12px; }
   small { display: none; }
 }

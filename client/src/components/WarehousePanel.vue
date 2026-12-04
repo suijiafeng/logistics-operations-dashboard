@@ -19,7 +19,7 @@ const grid = ref<HTMLElement | null>(null)
 const columns = ref(5)
 let observer: ResizeObserver | undefined
 const MIN_TILE = 104
-const GAP = 1
+const GAP = 12
 function measure() {
   const w = grid.value?.clientWidth ?? 0
   if (w > 0) columns.value = Math.max(1, Math.floor((w + GAP) / (MIN_TILE + GAP)))
@@ -67,25 +67,21 @@ onBeforeUnmount(() => observer?.disconnect())
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--color-border);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  overflow: hidden;
+  gap: 4px 12px;
 }
 .tile {
   container-type: size;
   min-width: 0;
-  padding: 0 10px;
-  background: var(--color-panel);
+  padding: 0 4px;
+  background: transparent;
   border: 0;
+  border-bottom: 1px solid var(--color-border);
   cursor: pointer;
 }
 .tile:hover { background: var(--color-hover); }
-.tile.hot { box-shadow: inset 0 0 0 1px var(--color-danger); }
 .tile.selected { box-shadow: inset 0 0 0 1px var(--color-accent); }
 .body { height: 100%; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
-.top { display: flex; align-items: baseline; gap: var(--space-1); min-width: 0; line-height: 20px; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-1); min-width: 0; line-height: 20px; }
 .name { min-width: 0; font-size: var(--font-small); color: var(--color-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .val {
   flex: none;

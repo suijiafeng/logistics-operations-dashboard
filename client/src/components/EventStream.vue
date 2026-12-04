@@ -96,7 +96,7 @@ onBeforeUnmount(() => { observer?.disconnect(); resetFresh() })
 </script>
 
 <template>
-  <Panel title="异常告警" :extra="store.alertStats ? `处理中 ${store.alertStats.handling} · 今日关闭 ${store.alertStats.closedToday}` : '全国 · 最新优先'" :extra-title="stats">
+  <Panel title="异常告警" prominent :extra="store.alertStats ? `处理中 ${store.alertStats.handling} · 今日关闭 ${store.alertStats.closedToday}` : '全国 · 最新优先'" :extra-title="stats">
     <div class="toolbar">
       <div class="filters" role="group" aria-label="告警筛选">
         <button type="button" :class="{ on: store.alertFilter === 'pending' }" :aria-pressed="store.alertFilter === 'pending'" @click="store.alertFilter = 'pending'">待处理 {{ pendingCount }}</button>
@@ -234,8 +234,9 @@ onBeforeUnmount(() => { observer?.disconnect(); resetFresh() })
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* 状态标签：新建灰、已确认蓝、处理中琥珀（需要关注）、已关闭暗 */
+/* 新建作为普通文字，已接手的状态才使用底色。 */
 .status { flex: none; padding: 0 4px; border-radius: 4px; font-size: 12px; line-height: 20px; background: var(--color-elevated); color: var(--color-secondary); }
+.status.st-open { padding: 0; background: transparent; color: var(--color-tertiary); }
 .status.st-acked { background: var(--color-infoBg); color: var(--color-heading); }
 .status.st-handling { background: rgba(246, 180, 64, 0.18); color: var(--color-warning); }
 .status.st-closed { color: var(--color-tertiary); }

@@ -19,7 +19,7 @@ const items = computed(() => {
 </script>
 
 <template>
-  <Panel title="今日概况" extra="全国口径">
+  <Panel title="今日概况" extra="全国口径" prominent>
     <dl class="grid">
       <div v-for="item in items" :key="item.label" class="tile">
         <dt>{{ item.label }}</dt>
@@ -41,7 +41,7 @@ const items = computed(() => {
 }
 .tile:nth-child(odd) { padding-right: 12px; }
 .tile:nth-child(even) { padding-left: 12px; }
-.tile:nth-child(n + 3) { border-top: 1px solid var(--color-border); }
+.tile:nth-child(n + 3) { border-top: 1px solid var(--color-border); padding-top: 4px; }
 dt { font-size: 13px; color: var(--color-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 dd { display: flex; align-items: baseline; gap: var(--space-1); min-width: 0; margin-top: 2px; }
 .value {
@@ -59,6 +59,7 @@ dd { display: flex; align-items: baseline; gap: var(--space-1); min-width: 0; ma
   text-overflow: ellipsis;
 }
 .tile:nth-child(-n + 2) .value { color: var(--color-accentValue); }
+.tile:nth-child(n + 3) .value { font-size: 24px; }
 .value.alert { color: var(--color-dangerText); }
 small { flex: none; font-size: var(--font-body); color: var(--color-tertiary); }
 /* 紧凑布局（1600 宽以下或 980 高以下）：卡片收紧，把高度让给运单链路与分时柱图；矮屏再收一档 */
@@ -71,6 +72,8 @@ small { flex: none; font-size: var(--font-body); color: var(--color-tertiary); }
   .tile { padding-block: 2px; }
   dt { font-size: 12px; line-height: 1.3; }
   .value { font-size: 24px; }
+  .tile:nth-child(n + 3) { padding-top: 4px; }
+  .tile:nth-child(n + 3) .value { font-size: 20px; }
   small { font-size: var(--font-small); }
 }
 </style>
