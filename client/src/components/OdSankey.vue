@@ -42,19 +42,19 @@ function render() {
       type: 'sankey',
       // 实时刷新会重建系列，禁止每次更新都重新从左向右揭开连线。
       animation: false,
-      left: 4, right: 4, top: 6, bottom: 6,
-      nodeWidth: 10,
+      left: 44, right: 44, top: 6, bottom: 6,
+      nodeWidth: 6,
       nodeGap: 10,
       nodeAlign: 'justify',
       draggable: false,
       layoutIterations: 32,
       label: { ...TEXT, fontSize: FONT.small, color: COLORS.text, formatter: (p: { data?: { title?: string } }) => p.data?.title ?? '' },
       itemStyle: { color: COLORS.barStrong, borderWidth: 0 },
-      lineStyle: { color: COLORS.secondary, opacity: 0.28, curveness: 0.35 },
-      emphasis: { focus: 'adjacency', lineStyle: { opacity: 0.6 } },
+      lineStyle: { color: COLORS.barStrong, opacity: 0.65, curveness: 0.35 },
+      emphasis: { focus: 'adjacency', lineStyle: { color: COLORS.accent, opacity: 0.95 } },
       data: [...nodes.values()].map((n) => ({ name: n.name, title: n.title, itemStyle: { color: n.side === 'out' ? COLORS.bar : COLORS.barLight },
-        // 右列节点标签放在节点左侧，不被面板边缘裁掉
-        ...(n.side === 'in' ? { label: { position: 'left' } } : {}) })),
+        // 两侧留出名称栏，省名不叠在流线上；44px 可容纳三个汉字与间隔。
+        label: { position: n.side === 'out' ? 'left' : 'right', distance: 6 } })),
       links: list.map((f) => ({ source: `${f.from}>`, target: `>${f.to}`, value: f.value })),
     }],
   }, { replaceMerge: ['series'] })

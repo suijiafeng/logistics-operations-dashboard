@@ -192,6 +192,7 @@ button:focus-visible, [role='button']:focus-visible, .interactive-row:focus-visi
 }
 .col {
   display: grid;
+  background: var(--color-panel);
   gap: var(--space-3);
   min-height: 0;
   min-width: 0;
@@ -201,6 +202,7 @@ button:focus-visible, [role='button']:focus-visible, .interactive-row:focus-visi
 .bottom {
   min-height: 0;
   display: grid;
+  background: var(--color-panel);
   grid-template-columns: minmax(0, 1fr) 640px;
   gap: var(--space-3);
 }

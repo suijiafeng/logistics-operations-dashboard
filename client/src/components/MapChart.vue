@@ -324,15 +324,18 @@ function eventRouteData() {
 // 活动告警（未关闭）分级标记：严重用图钉、警告用菱形、提醒用小圆点；已确认 / 处理中降低不透明度表示有人接手
 const ALERT_SYMBOL = ['circle', 'diamond', 'pin']
 const ALERT_SIZE = [7, 10, 16]
+const OVERVIEW_ALERT_SIZE = [4, 6, 12]
 const ALERT_COLOR = [COLORS.secondary, COLORS.warning, RED]
 function alertMarkData() {
   // 回放时地图是历史位置，当前告警标记会对不上，不画
   if (!store.layers.alerts || store.playback.on) return []
+  // 全国总览缩小未选中的标记，让线路仍可辨认；省级与触控视图保留原有点击尺寸。
+  const sizes = store.view === 'china' && !coarse.value ? OVERVIEW_ALERT_SIZE : ALERT_SIZE
   return store.events.filter((e) => isAlertOpen(e) && e.position && e.id !== store.activeEvent?.id && inView(e.position[0], e.position[1]))
     .map((e) => ({
       name: e.vehicle, eventId: e.id, value: e.position,
-      symbol: ALERT_SYMBOL[e.level] ?? 'circle', symbolSize: ALERT_SIZE[e.level] ?? 7,
-      itemStyle: { color: ALERT_COLOR[e.level] ?? COLORS.secondary, opacity: e.status === 'open' ? 0.95 : 0.55, borderColor: COLORS.canvas, borderWidth: 1 },
+      symbol: ALERT_SYMBOL[e.level] ?? 'circle', symbolSize: sizes[e.level] ?? sizes[0],
+      itemStyle: { color: ALERT_COLOR[e.level] ?? COLORS.secondary, opacity: e.status === 'open' ? 0.85 : 0.5, borderColor: COLORS.canvas, borderWidth: 0.5 },
     }))
 }
 const alertOpenCount = computed(() => store.events.filter(isAlertOpen).length)
@@ -892,7 +895,7 @@ watch(
   position: relative;
   flex: 1;
   min-height: 0;
-  background: var(--color-canvas);
+  background: var(--color-mapCanvas);
   border-inline: 1px solid var(--color-border);
   overflow: hidden;
 }
@@ -990,7 +993,7 @@ watch(
   max-width: calc(100% - 32px);
   padding: 8px 6px 6px;
   background: var(--color-legend);
-  border: 1px solid var(--color-track);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-panel);
   font-size: var(--font-small);
   z-index: 3;

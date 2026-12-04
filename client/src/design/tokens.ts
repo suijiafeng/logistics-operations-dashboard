@@ -1,21 +1,21 @@
 /** DOM 与 Canvas 共用的设计变量；在应用挂载前安装对应 CSS 自定义属性。 */
-// 工业蓝整屏：标题横条组织信息，地图与关键数据承担视觉重点。
+// 深蓝底、较亮的业务区域与清晰的地图填色形成层次，避免整屏落在同一蓝灰明度。
 // 青色表示选中或追踪，琥珀表示关注，红色表示需要处理。
 export const COLORS = {
-  canvas: '#142839', panel: '#172e40', header: '#1b3c53', elevated: '#203d52',
-  track: '#243e52', border: '#2c4b60', hover: '#24485f', selected: '#215269',
-  text: '#e2edf5', heading: '#f1f7fb', secondary: '#b8ccda', tertiary: '#93adbf',
-  accent: '#4ac7df', accentText: '#79deed', accentValue: '#a9eafa', onAccent: '#102938',
-  success: '#56c994', warning: '#edb94f', danger: '#ed6c64', dangerText: '#ffa59a',
+  canvas: '#0e203a', panel: '#17365a', header: '#245588', elevated: '#22476c',
+  track: '#274b70', border: '#365e85', hover: '#255681', selected: '#1b4b73',
+  text: '#e8f2ff', heading: '#ffffff', secondary: '#c4d8ee', tertiary: '#a2bdd9',
+  accent: '#36c5ff', accentText: '#6ad9ff', accentValue: '#63d9ff', onAccent: '#08213a',
+  success: '#5addac', warning: '#ffc259', danger: '#ff706b', dangerText: '#ffaaa0',
   // 数据色阶（同一色相，按明度区分层级）
-  barWeak: '#274d68', bar: '#327aa6', barStrong: '#3d98ca', barLight: '#70c3ea',
-  vehicle: '#53b7e7', dwell: '#477a99', muted: '#42637c', route: '#2c668a',
-  cold: '#65d2b8',
-  infoBg: '#203d52', warningBg: '#4a4029', dangerBg: '#513333',
-  mapArea: '#193449', mapBorder: '#37617e', mapProvince: '#23506b', mapHover: '#2a5974',
-  overlay: 'rgba(23, 46, 64, 0.97)', hud: 'rgba(20, 40, 57, 0.94)',
-  legend: 'rgba(23, 46, 64, 0.94)', accentArea: 'rgba(74, 199, 223, 0.12)',
-  gridLine: '#294659',
+  barWeak: '#265684', bar: '#3488d4', barStrong: '#409eff', barLight: '#76ccff',
+  vehicle: '#56c4ff', dwell: '#6a9dc4', muted: '#6084a9', route: '#327bb6',
+  cold: '#65e0c2',
+  infoBg: '#22476c', warningBg: '#54452a', dangerBg: '#58353f',
+  mapCanvas: '#102744', mapArea: '#21528a', mapBorder: '#4385bd', mapProvince: '#286ea6', mapHover: '#337fba',
+  overlay: '#17365a', hud: '#102744',
+  legend: '#17365a', accentArea: 'rgba(54, 197, 255, 0.18)',
+  gridLine: '#2d5075',
 } as const
 
 export const FONT = {
