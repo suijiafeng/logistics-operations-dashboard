@@ -40,6 +40,8 @@ function render() {
     },
     series: [{
       type: 'sankey',
+      // 实时刷新会重建系列，禁止每次更新都重新从左向右揭开连线。
+      animation: false,
       left: 4, right: 4, top: 6, bottom: 6,
       nodeWidth: 10,
       nodeGap: 10,
